@@ -1,7 +1,7 @@
 {
-  "name": ".",
+  "name": "@relaygram/sdk",
   "version": "0.1.0",
-  "type": "commonjs",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/Relaygram/sdk"
@@ -29,7 +29,11 @@
     "access": "public"
   },
   "keywords": [
-    "marcuth"
+    "relaygram",
+    "sdk",
+    "plugin",
+    "automation",
+    "telegram"
   ],
   "author": "Marcuth",
   "license": "MIT",
@@ -45,5 +49,9 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@mtcute/node": "^0.28.2",
+    "zod": "^4.3.6"
   }
 }
