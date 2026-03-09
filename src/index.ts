@@ -7,8 +7,8 @@ export interface SchemaField {
     type: "string" | "number" | "boolean" | "select" | "textarea" | "password"
     placeholder?: string
     description?: string
-    options?: { label: string; value: unknown }[]
-    defaultValue?: unknown
+    options?: { label: string; value: any }[]
+    defaultValue?: any
 }
 
 export interface PluginManifest {
@@ -23,6 +23,7 @@ export interface PluginManifest {
     issues: string
     configSchema?: SchemaField[]
     configValidator?: z.ZodSchema<any>
+    isNative?: boolean
 }
 
 export class IgnoreMessageError extends Error {
@@ -36,12 +37,12 @@ export interface PluginContext {
     automationId: string
     sourceChatId: string
     targetChatId: string
-    config: Record<string, unknown>
-    sharedState: Record<string, unknown>
+    config: Record<string, any>
+    sharedState: Record<string, any>
     logger: {
-        info: (message: string, details?: unknown) => void
-        error: (message: string, details?: unknown) => void
-        warn: (message: string, details?: unknown) => void
+        info: (message: string, details?: any) => void
+        error: (message: string, details?: any) => void
+        warn: (message: string, details?: any) => void
     }
     ignore: () => never
 }
